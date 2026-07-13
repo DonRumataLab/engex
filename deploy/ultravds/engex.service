@@ -1,0 +1,21 @@
+[Unit]
+Description=EngEx English grammar trainer
+After=network.target
+
+[Service]
+Type=simple
+User=engex
+Group=engex
+WorkingDirectory=/opt/engex/current
+EnvironmentFile=/opt/engex/shared/.env
+ExecStart=/usr/bin/node /opt/engex/current/src/server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/engex
+
+[Install]
+WantedBy=multi-user.target

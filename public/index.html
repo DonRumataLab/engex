@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EngEx</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">English grammar trainer</p>
+          <h1>EngEx</h1>
+        </div>
+        <div class="provider-pill" id="providerStatus">AI: loading</div>
+      </header>
+
+      <main class="workspace">
+        <section class="settings-panel" id="settingsPanel" aria-label="Настройки упражнения">
+          <div class="panel-head">
+            <div>
+              <h2>Настройка</h2>
+              <p>Выберите грамматику, типы предложений и формат заданий.</p>
+            </div>
+            <button
+              class="ghost-button settings-toggle"
+              type="button"
+              id="settingsToggle"
+              aria-expanded="true"
+              aria-controls="settingsBody"
+            >
+              Свернуть
+            </button>
+          </div>
+
+          <div class="settings-body" id="settingsBody">
+          <form id="settingsForm">
+            <div class="settings-controls">
+              <div class="field-row">
+                <label for="level">Уровень</label>
+                <select id="level" name="level">
+                  <option>A1</option>
+                  <option>A2</option>
+                  <option selected>B1</option>
+                  <option>B2</option>
+                  <option>C1</option>
+                </select>
+              </div>
+
+              <div class="field-row">
+                <label for="count">Количество</label>
+                <input id="count" name="count" type="number" min="1" max="30" value="8" />
+              </div>
+
+              <div class="field-row provider-field">
+                <label for="provider">Генератор заданий</label>
+                <select id="provider" name="provider" aria-describedby="providerStatus"></select>
+              </div>
+            </div>
+
+            <fieldset>
+              <legend>Разделы грамматики</legend>
+              <div class="check-grid" id="topics"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Типы предложений</legend>
+              <div class="check-grid" id="sentenceTypes"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Виды упражнений</legend>
+              <div class="check-grid" id="exerciseTypes"></div>
+            </fieldset>
+
+            <button class="primary-button" type="submit" id="generateButton">
+              <span>Создать упражнение</span>
+            </button>
+          </form>
+          </div>
+        </section>
+
+        <section class="practice-panel" aria-live="polite">
+          <div class="panel-head">
+            <div>
+              <h2 id="exerciseTitle">Упражнение</h2>
+              <p id="exerciseMeta">Сначала выберите настройки и создайте задания.</p>
+            </div>
+            <button class="ghost-button" type="button" id="practiceToggle" aria-expanded="true">Свернуть</button>
+          </div>
+
+          <div id="practiceBody">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-mark">AI</div>
+              <p>Здесь появятся задания. Multiple choice проверяется кодом, свободные ответы можно отправлять ИИ.</p>
+            </div>
+
+            <form id="exerciseForm" class="tasks"></form>
+            <button class="primary-button check-button" type="button" id="checkButton" disabled>Проверить</button>
+            <div class="results" id="results"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
